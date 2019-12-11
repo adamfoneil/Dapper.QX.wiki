@@ -31,3 +31,4 @@ Key points:
 - Use a `Query<TResult>` class to define your queries, passing the SQL in the constructor.
 - Use **{where}** or **{andWhere}** within your SQL to indicate where criteria is injected.
 - Add properties to your query class that correspond to parameters in the query. Implement optional criteria as nullable properties decorated with the `[Where]` or `[Case]` attributes. There's more you can do with properties, but these are good starting point.
+- Writing result classes (`EmployeesResult` in the example above) by hand can be very tedious. I offer a free tool to help with this: [Postulate.Zinger](https://github.com/adamosoftware/Postulate.Zinger)
