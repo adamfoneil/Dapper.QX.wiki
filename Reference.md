@@ -1,3 +1,4 @@
+# Attributes
 Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.QX/tree/master/Dapper.QX/Attributes) you can apply to properties of your query classes to control what criteria is injected at runtime.
 
 - [Case](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Case.cs) acts like a switch statement for including one of several criteria options in a query.
@@ -7,4 +8,6 @@ Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.Q
 - [Parameter](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Parameter.cs) is used to set a parameter without injecting any corresponding SQL. Used in some less common cases.
 - [Phrase](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Phrase.cs) is used to generate full text queries against a set of columns.
 - [Where](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Where.cs) injects the specified criteria into a query when the corresponding property is set. Use with nullable properties only.
+
+# Query\<TResult\> members
 
