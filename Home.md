@@ -14,3 +14,10 @@ public class Employees : Query<EmployeesResult>
     public Employees() : base("SELECT * FROM [dbo].[Employee] ORDER BY [LastName], [FirstName]")
 }
 ```
+Then, you use your query like this:
+```
+using (var cn = GetConnection())
+{
+    var results = await new Employees().ExecuteAsync(cn);
+}
+```
