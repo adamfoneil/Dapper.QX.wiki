@@ -14,7 +14,7 @@ public class Employees : Query<EmployeesResult>
     public Employees() : base("SELECT * FROM [dbo].[Employee] ORDER BY [LastName], [FirstName]")
 }
 ```
-Then, you use your query like this:
+Use a query like this:
 ```
 using (var cn = GetConnection())
 {
