@@ -26,3 +26,8 @@ using (var cn = GetConnection())
     var results = await new Employees() { MinHireDate = new DateTime(2019, 1, 1) }.ExecuteAsync(cn);
 }
 ```
+
+Key points:
+- Use a `Query<TResult>` class to define your queries, passing the SQL in the constructor.
+- Use **{where}** or **{andWhere}** within your SQL to indicate where criteria is injected.
+- Add properties to your query class that correspond to parameters in the query. Implement optional criteria as nullable properties decorated with the `[Where]` or `[Case]` attributes. There's more you can do with properties, but these are good starting point.
