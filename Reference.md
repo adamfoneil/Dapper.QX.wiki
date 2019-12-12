@@ -10,4 +10,8 @@ Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.Q
 - [Where](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Where.cs) injects the specified criteria into a query when the corresponding property is set. Use with nullable properties only.
 
 # Query\<TResult\> members
+[string ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L23)`()`
 
+[string ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L30)`(out DynamicParameters queryParams)`
+
+[Task\<IEnumerable\<TResult\>\> ExecuteAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L37)`(DbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null)`
