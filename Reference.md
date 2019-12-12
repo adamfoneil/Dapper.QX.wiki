@@ -24,3 +24,5 @@ Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.Q
 
 ## Protected
 [void OnQueryExecuted](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L106)`(QueryTrace queryTrace)` see also [QueryTrace](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Models/QueryTrace.cs)
+
+[Task OnQueryExecutedAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_virtuals.cs#L11)`(QueryTrace queryTrace)`
