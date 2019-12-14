@@ -29,3 +29,39 @@ Now without a `CustomerId`:
 ```
 var results = await new MyQuery().ExecuteAsync(cn);
 ```
+In practice, you would usually have several or many different criteria that applied to a single query. Let's add a few more properties to our query to make it more realistic looking:
+```
+public class MyQuery : Query<T>
+{
+    public MyQuery() : base("SELECT * FROM [Customer] [c] {where}") { }
+
+    [Where("[Id]=@customerId")]
+    public int? CustomerId { get; set; }
+
+    [Where("[Balance]>=@minBalance")]
+    public decimal? MinBalance { get; set; }
+
+    [Where("[Balance]<=@maxBalance")]
+    public decimal? MaxBalance { get; set; }
+
+    [Where("[Name] LIKE '%'+@nameLike+'%'")]
+    public string NameLike { get; set; }
+
+    [Case(false, "NOT EXISTS(SELECT 1 FROM [Orders] WHERE [CustomerId]=[c].[Id] AND [TotalAmount]>100000)")]
+    [Case(true, "EXISTS(SELECT 1 FROM [Orders] WHERE [CustomerId]=[c].[Id] AND [TotalAmount]>100000)")]
+    public bool? HasLargeOrder { get; set; }
+}
+```
+Now we have more things we can query:
+```
+var results = await new MyQuery()
+{
+    HasLargeOrder = true,
+    NameLike = 'Sm'
+}.ExecuteAsync(cn);
+
+var results = await new MyQuery()
+{
+   MinBalance = 1500
+}.ExecuteAsync(cn);
+```
