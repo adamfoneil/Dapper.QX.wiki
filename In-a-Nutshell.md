@@ -23,7 +23,10 @@ Use a query like this:
 ```
 using (var cn = GetConnection())
 {
-    var results = await new Employees() { MinHireDate = new DateTime(2019, 1, 1) }.ExecuteAsync(cn);
+    var results = await new Employees() 
+    {
+        MinHireDate = new DateTime(2019, 1, 1) 
+    }.ExecuteAsync(cn);
 }
 ```
 
