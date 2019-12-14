@@ -21,4 +21,11 @@ public class MyQuery : Query<T>
     public int? CustomerId { get; set; }
 }
 ```
-
+Now, we can call `MyQuery` with or without a `CustomerId`. In examples below, I'm assuming there's a connection variable in scope named `cn`.
+```
+var results = await new MyQuery() { CustomerId = 2294 }.ExecuteAsync(cn);
+```
+Now without a `CustomerId`:
+```
+var results = await new MyQuery().ExecuteAsync(cn);
+```
