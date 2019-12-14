@@ -73,8 +73,14 @@ public class MultiTenantQuery : Query<CustomerResult>
 
     public int TenantId { get; set; }
 
-    [Where("[Id]=@customerId")]
-    public int? CustomerId { get; set; }
+    [Where("[Balance]>=@minBalance")]
+    public decimal? MinBalance { get; set; }
+
+    [Where("[Balance]<=@maxBalance")]
+    public decimal? MaxBalance { get; set; }
+
+    [Where("[Name] LIKE '%'+@nameLike+'%'")]
+    public string NameLike { get; set; }
 }
 ```
 This query has a required `@tenantId` parameter because it's in the SQL. Note that because we have some embedded criteria, we need to use **{andWhere}** as the dynamic criteria token so that `AND` is properly concatenated into the generated SQL. When executing this query, we have to provide a tenant Id to get any results:
