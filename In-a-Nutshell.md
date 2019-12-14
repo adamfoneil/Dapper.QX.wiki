@@ -8,7 +8,7 @@ public class EmployeesResult
     public DateTime HireDate { get; set; }
 }
 
-public class Employees : Query<EmployeesResult>
+public class EmployeesQuery : Query<EmployeesResult>
 {
     public Employees() : base("SELECT * FROM [dbo].[Employee] {where} ORDER BY [LastName], [FirstName]")
 
@@ -23,7 +23,7 @@ Use a query like this:
 ```
 using (var cn = GetConnection())
 {
-    var results = await new Employees() 
+    var results = await new EmployeesQuery() 
     {
         MinHireDate = new DateTime(2019, 1, 1) 
     }.ExecuteAsync(cn);
