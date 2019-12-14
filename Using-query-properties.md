@@ -65,3 +65,23 @@ var results = await new MyQuery()
    MinBalance = 1500
 }.ExecuteAsync(cn);
 ```
+A `Query` class may have a mix of required and optional parameters. Let's take our customer query example and imagine that it's part of a multi-tenant solution that always requires a tenant Id when querying. Such a query might look like this:
+```
+public class MultiTenantQuery : Query<CustomerResult>
+{
+    public MultiTenantQuery() : base("SELECT * FROM [Customer] WHERE [TenantId]=@tenantId {andWhere}") { }
+
+    public int TenantId { get; set; }
+
+    [Where("[Id]=@customerId")]
+    public int? CustomerId { get; set; }
+}
+```
+This query has a required `@tenantId` parameter because it's in the SQL. Note that because we have some embedded criteria, we need to use **{andWhere}** as the dynamic criteria token so that `AND` is properly concatenated into the generated SQL. When executing this query, we have to provide a tenant Id to get any results:
+```
+var results = await new MultiTenantQuery()
+{
+    TenantId = 2245
+}.ExecuteAsync(cn);
+```
+Fortunately, if we forget to set the `TenantId` a zero is passed. So, the worst that happens is that we get no results. In a real application, multi-tenant criteria would be set in a standardized, low-level way to prevent cross-tenant leakage, but would leverage the same query approach shown here.
