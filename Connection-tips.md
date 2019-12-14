@@ -12,3 +12,10 @@ public static class Connection
     }
 }
 ```
+Now, anywhere in your application, you can use
+```
+using (var cn = Connection.Open())
+{
+    // do stuff with connection, including run Dapper.QX queries
+}
+```
