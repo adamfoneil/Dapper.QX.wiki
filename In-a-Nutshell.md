@@ -19,7 +19,7 @@ public class EmployeesQuery : Query<EmployeesResult>
     public DateTime? MaxHireDate { get; set; }
 }
 ```
-Use a query like this:
+Here we've defined a result class followed by a `Query` class that uses the result. The `Query` class has two optional parameters `MinHireDate` and `MaxHireDate`. Use the query like this:
 ```
 using (var cn = GetConnection())
 {
