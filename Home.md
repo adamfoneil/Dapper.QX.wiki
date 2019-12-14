@@ -7,7 +7,7 @@ At the same time, it's true that thoughtless use of inline SQL makes application
 Productivity in query applications means having a good way to handle dynamic predicates as well as ending up with readable code. Dapper.QX lets you mix and match criteria in a type-safe and concise syntax using ordinary C# object literals. Dapper.QX does not use lambdas nor generate any SQL apart from using `AND` to join the terms of your WHERE clauses. This way, you can:
 - Use any SQL feature supported by your platform. Dapper.QX is platform-neutral because Dapper is.
 - Not be surprised by mysterious generated SQL nor be limited to expressions that support Linq translation
-- Write code that conveys intent in a way that a screenful of SQL does not. `Query` classes have a single responsibility, and can be executed from a single statement.
+- Write code that conveys intent in a way that a screenful of SQL does not. `Query` classes have a single responsibility, and can be executed in a concise way.
 
 See the [In a Nutshell](https://github.com/adamosoftware/Dapper.QX/wiki/In-a-Nutshell) topic to see Dapper.QX in use.
 
