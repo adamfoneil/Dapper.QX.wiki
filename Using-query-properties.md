@@ -2,7 +2,7 @@ Make `Query<TResult>` classes useful by adding properties to define a mix of req
 
 To define **required** parameters in a query, include the parameter name somewhere in the SQL. For example:
 ```
-public class MyQuery : Query<T>
+public class MyQuery : Query<CustomerResult>
 {
     public MyQuery() : base("SELECT * FROM [Customer] WHERE [Id]=@customerId") { }
 
@@ -13,7 +13,7 @@ Because `@customerId` appears in the SQL, it's a required parameter. It has a co
 
 To define **optional** parameters in a query, don't include them in the SQL, and instead attach a `[Where]` or `[Case]` attribute to parameter's corresponding property. Also important, optional parameters should have nullable properties. Make sure you include a **{where}** or **{andWhere}** token somewhere in your SQL. For example:
 ```
-public class MyQuery : Query<T>
+public class MyQuery : Query<CustomerResult>
 {
     public MyQuery() : base("SELECT * FROM [Customer] {where}") { }
 
@@ -31,7 +31,7 @@ var results = await new MyQuery().ExecuteAsync(cn);
 ```
 In practice, you would usually have several or many different criteria that applied to a single query. Let's add a few more properties to our query to make it more realistic looking:
 ```
-public class MyQuery : Query<T>
+public class MyQuery : Query<CustomerResult>
 {
     public MyQuery() : base("SELECT * FROM [Customer] [c] {where}") { }
 
