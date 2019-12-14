@@ -1,6 +1,6 @@
 All Dapper.QX methods require an open database connection. Since database connections depend on your specific configuration, there isn't a good way to generalize a concise, easy syntax for this across all applications. This is the reason there's no connection helper in Dapper.QX. That said, I have some suggestions about how to implement connection access in your applications.
 
-# In MVC5/Owin
+# MVC5/Owin
 I recommend having a static class called `Connection` with an `Open` method that uses `ConfigurationManager` like this:
 ```
 public static class Connection
