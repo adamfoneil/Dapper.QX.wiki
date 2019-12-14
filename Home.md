@@ -9,5 +9,7 @@ Productivity in query applications means having a good way to handle dynamic pre
 - Not be surprised by mysterious generated SQL nor be limited to expressions that support Linq translation
 - Write code that conveys intent in a way that a screenful of SQL does not. `Query` classes have a single responsibility, and can be executed from a single statement.
 
+See the [In a Nutshell](https://github.com/adamosoftware/Dapper.QX/wiki/In-a-Nutshell) topic to see Dapper.QX in use.
+
 ## Postulate Legacy
 Dapper.QX is a refresh and rebranding of part of my [Postulate](https://github.com/adamosoftware/Postulate) project. Dapper.QX is an all new implementation, but probably 99% code-compatible with Postulate, and the [old documentation](https://github.com/adamosoftware/Postulate/wiki/Using-the-Query-class) still applies. I'll be updating the Wiki here with all the old info as necessary.
