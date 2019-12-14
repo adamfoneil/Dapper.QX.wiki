@@ -21,7 +21,7 @@ public class MyQuery : Query<CustomerResult>
     public int? CustomerId { get; set; }
 }
 ```
-Now, we can call `MyQuery` with or without a `CustomerId`. In examples below, I'm assuming there's a connection variable in scope named `cn`.
+Now, we can call `MyQuery` with or without a `CustomerId`. In examples below, I'm assuming there's a connection variable in scope named `cn`. Note also haven't included the definition of `CustomerResult` referenced above to keep these examples simple. Ordinarily, I would use [Postulate.Zinger](https://github.com/adamosoftware/Postulate.Zinger) to create result classes.
 ```
 var results = await new MyQuery() { CustomerId = 2294 }.ExecuteAsync(cn);
 ```
