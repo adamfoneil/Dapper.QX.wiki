@@ -14,11 +14,11 @@ Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.Q
 
 [string ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L30)`(out DynamicParameters queryParams)`
 
-[Task\<IEnumerable\<TResult\>\> ExecuteAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L37)`(DbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null)`
+[Task\<IEnumerable\<TResult\>\> ExecuteAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L37)`(DbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, List<QueryTrace> traces = null)`
 
-[Task\<TResult\> ExecuteSingleAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L51)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null)`
+[Task\<TResult\> ExecuteSingleAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L51)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, List<QueryTrace> traces = null)`
 
-[Task\<TResult\> ExecuteSingleOrDefaultAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L65)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null)`
+[Task\<TResult\> ExecuteSingleOrDefaultAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L65)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, List<QueryTrace> traces = null)`
 
 [IEnumerable\<dynamic\> TestExecuteHelper](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L113)`(IDbConnection connection)`
 
