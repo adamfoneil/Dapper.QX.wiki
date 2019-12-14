@@ -1,3 +1,0 @@
-I know that inline SQL is a divisive topic. I love and use Linq to objects often, but have never enjoyed Linq to Entities because I don't like how it handles dynamic criteria, its strange outer join syntax, and the complications around debugging and working with generated SQL.
-
-At the same time, it's true that thoughtless use of inline SQL brings significant liabilities to a code base. With this in mind, I created Dapper.QX as both a productivity layer and testing framework for inline SQL. I based it on [Dapper](https://github.com/StackExchange/Dapper) since it handles low-level query execution and mapping of results to CLR types really well.
