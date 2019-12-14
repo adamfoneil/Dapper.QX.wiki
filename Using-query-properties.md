@@ -11,7 +11,7 @@ public class MyQuery : Query<T>
 ```
 Because `@customerId` appears in the SQL, it's a required parameter. It has a corresponding property `CustomerId` that is not nullable, indicating that it always has a value. Accordingly, we might infer in this case that this query always returns a single row. This is probably not useful in practice, so let's address with optional parameters.
 
-To define **optional** parameters in a query, don't include them in the SQL, and instead attach a `[Where]` or `[Case]` attribute to parameter's corresponding property. Also, make sure you include a **{where}** or **{andWhere}** token somewhere in your SQL. For example:
+To define **optional** parameters in a query, don't include them in the SQL, and instead attach a `[Where]` or `[Case]` attribute to parameter's corresponding property. Also important, optional parameters should have nullable properties. Make sure you include a **{where}** or **{andWhere}** token somewhere in your SQL. For example:
 ```
 public class MyQuery : Query<T>
 {
