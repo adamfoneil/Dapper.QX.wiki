@@ -1,0 +1,3 @@
+There are a couple ways to access the generated SQL behind a `Query<T>`:
+- Set a breakpoint on any of the `Execute*` methods. Right after the method executes, inspect the `ResolvedSql` or `DebugSql` properties. The `DebugSql` property is meant to be copied and pasted into SSMS and run as it contains parameter declarations to make it immediately executable. The `ResolvedSql` property is the same thing minus the parameter declarations.
+- 
