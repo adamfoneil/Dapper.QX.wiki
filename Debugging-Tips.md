@@ -22,7 +22,7 @@ Note that the implementation for this is [here](https://github.com/adamosoftware
 
 ## Tracing and Exceptions
 
-The `Execute*` methods all accept an optional `List<QueryTrace>` argument you can use to capture info about queries you're running. See [QueryTrace](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Models/QueryTrace.cs) to see what's captured. In addition to the `DebugSql` described above, the query duration and parameters are also captured. You can log or present trace data in your application to make troubleshooting easier. Here's what it looks like to capture traces:
+The `Execute*` methods all accept an optional `List<QueryTrace>` argument you can use to [capture info](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L96) about queries you're running. See [QueryTrace](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Models/QueryTrace.cs) to see what's captured. In addition to the `DebugSql` described above, the query duration and parameters are also captured. You can log or present trace data in your application to make troubleshooting easier. Here's what it looks like to capture traces:
 
 ```csharp
 var traces = new List<QueryTrace>();
