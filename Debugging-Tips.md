@@ -17,3 +17,5 @@ Now debug your application. When you hit your query breakpoint, inspect the `que
 Copy and paste the contents of `DebugSql` into SSMS and run from there. Note that the whitespace/indents may be messed up because of how the text of your SQL is saved in your C# source file. Also note that some parameter types don't currently translate to this generated SQL. For example array parameters are not currently supported in `DebugSql`.
 
 ![img](https://adamosoftware.blob.core.windows.net:443/images/debug-sql2.png)
+
+Note that the implementation for this is [here](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/QueryHelper_params.cs#L10).
