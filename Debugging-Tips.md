@@ -2,7 +2,7 @@
 There are three ways to get the SQL resolved from a query -- the "breakpoint method", using traces and exceptions, and overriding some protected logging methods.
 
 ## "Breakpoint Method"
-Make a small change to how you normally execute a query, then set a breakpoint on any of the `Execute*` methods. Right after the method executes, inspect the `ResolvedSql` or `DebugSql` properties. The `DebugSql` property is meant to be copied and pasted into SSMS and run as it contains parameter declarations to make it immediately executable. The `ResolvedSql` property is the same thing minus the parameter declarations. Let's say you're starting with this line to execute a query called `Labels`:
+In this approach, you declare and execute a query on two separate lines, setting a breakpoint on any of the `Execute*` methods. Right after the method executes, inspect the `ResolvedSql` or `DebugSql` properties. The `DebugSql` property is meant to be copied and pasted into SSMS and run as it contains parameter declarations to make it immediately executable. The `ResolvedSql` property is the same thing minus the parameter declarations. Let's say you're starting with this line to execute a query called `Labels`. This is the simplest and most typical use, btw:
 
 ```csharp
 Labels = await new Labels() { OrgId = OrgId, IsActive = isActive }.ExecuteAsync(cn);
