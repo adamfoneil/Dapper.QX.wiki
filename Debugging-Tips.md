@@ -19,3 +19,15 @@ Copy and paste the contents of `DebugSql` into SSMS and run from there. Note tha
 ![img](https://adamosoftware.blob.core.windows.net:443/images/debug-sql2.png)
 
 Note that the implementation for this is [here](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/QueryHelper_params.cs#L10).
+
+## Tracing and Exceptions
+
+The `Execute*` methods all accept an optional `List<QueryTrace>` argument you can use to capture info about queries you're running. See [QueryTrace](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Models/QueryTrace.cs) to see what's captured. In addition to the `DebugSql` described above, the query duration and parameters are also captured. You can log or present trace data in your application to make troubleshooting easier. Here's what it looks like to capture traces:
+
+```csharp
+var traces = new List<QueryTrace>();
+Labels = await new Labels() { OrgId = OrgId, IsActive = isActive }.ExecuteAsync(cn, traces: traces);
+```
+In a real app, I suggest having a `List<QueryTrace>` instance property on your controller or page to log all queries together. Then, decided whether to present in your UI based on a developer account flag.
+
+If a Dapper method throws an exception, it's [wrapped and thrown](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L102) as a [QueryException](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Exceptions/QueryException.cs), which is mostly the same info as a `QueryTrace` minus the elapsed time.
