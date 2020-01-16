@@ -1,3 +1,13 @@
-There are a couple ways to access the generated SQL behind a `Query<T>`:
-- Set a breakpoint on any of the `Execute*` methods. Right after the method executes, inspect the `ResolvedSql` or `DebugSql` properties. The `DebugSql` property is meant to be copied and pasted into SSMS and run as it contains parameter declarations to make it immediately executable. The `ResolvedSql` property is the same thing minus the parameter declarations.
-- 
+The best way to access generated SQL from a `Query<T>` is to make a small change to how you normally execute a query, then set a breakpoint on any of the `Execute*` methods. Right after the method executes, inspect the `ResolvedSql` or `DebugSql` properties. The `DebugSql` property is meant to be copied and pasted into SSMS and run as it contains parameter declarations to make it immediately executable. The `ResolvedSql` property is the same thing minus the parameter declarations. Let's say you're starting with this line to execute a query called `Labels`:
+
+```csharp
+Labels = await new Labels() { OrgId = OrgId, IsActive = isActive }.ExecuteAsync(cn);
+```
+Change this line to this:
+
+```csharp
+var query = new Labels() { OrgId = OrgId, IsActive = isActive };
+Labels = await query.ExecuteAsync(cn); // set breakpoint here
+```
+
+Now debug your application. When you hit your query breakpoint, inspect the `query.DebugSql` property. It will have the query and any parameters it uses. Copy and paste this into SSMS to see how it behaves.
