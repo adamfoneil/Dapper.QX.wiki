@@ -1,5 +1,5 @@
 Dapper.QX revolves around the [Query\<TResult\>](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs) class. Use this to encapsulate a SQL statement along with its available parameters. Here's a very simple case.
-```
+```csharp
 public class EmployeesResult
 {
     public int Id { get; set; }
@@ -20,7 +20,7 @@ public class EmployeesQuery : Query<EmployeesResult>
 }
 ```
 Here we've defined a result class followed by a `Query` class that uses the result. The `Query` class has two optional parameters `MinHireDate` and `MaxHireDate`. Use the query like this:
-```
+```csharp
 using (var cn = GetConnection())
 {
     var results = await new EmployeesQuery() 
