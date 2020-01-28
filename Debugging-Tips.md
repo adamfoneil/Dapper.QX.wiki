@@ -32,7 +32,7 @@ The `Execute*` methods all accept an optional `List<QueryTrace>` argument you ca
 var traces = new List<QueryTrace>();
 Labels = await new Labels() { OrgId = OrgId, IsActive = isActive }.ExecuteAsync(cn, traces: traces);
 ```
-In a real app, I suggest having a `List<QueryTrace>` instance property on your controller or page to log all queries together. Then, decided whether to present in your UI based on a developer account flag.
+In a real app, I suggest having a `List<QueryTrace>` instance property on your controller or page to log all queries together. Then, decide whether to present in your UI based on a developer account flag, for example.
 
 If a Dapper method throws an exception, it's [wrapped and thrown](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L102) as a [QueryException](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Exceptions/QueryException.cs), which is mostly the same info as a `QueryTrace` minus the elapsed time.
 
