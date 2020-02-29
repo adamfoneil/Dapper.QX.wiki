@@ -22,6 +22,8 @@ Copy and paste the contents of `DebugSql` into SSMS and run from there. Note tha
 
 ![img](https://adamosoftware.blob.core.windows.net:443/images/debug-sql2.png)
 
+**Note** If incorrect SQL is causing a `QueryException`, enter break mode on the exception. `QueryException` has a [DebugSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Exceptions/QueryException.cs#L15) property that you can inspect or paste into SSMS to see better what the problem is.
+
 Note that the implementation for this is [here](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/QueryHelper_params.cs#L10).
 
 ## Tracing and Exceptions
