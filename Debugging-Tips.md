@@ -1,7 +1,11 @@
 # Access Resolved SQL
-There are three ways to get the SQL resolved from a query -- the "breakpoint method", using traces and exceptions, and overriding some protected logging methods.
+There are four ways to get the SQL resolved from a query. The simplest is to set a breakpoint on any of the `Execute*` methods, then step over it in break mode. Look in the Output window, and you'll see the resolved SQL and its related parameters. (But array parameters are not currently supported.)
 
-## "Breakpoint Method"
+![img](https://adamosoftware.blob.core.windows.net/images/debug-sql.png)
+
+There are several other ways that I did initially that are all a bit more complicated.
+
+## Breakpoint Method
 In this approach, you declare and execute a query on two separate lines, setting a breakpoint on any of the `Execute*` methods. Right after the method executes, inspect the `ResolvedSql` or `DebugSql` properties. The `DebugSql` property is meant to be copied and pasted into SSMS and run as it contains parameter declarations to make it immediately executable. The `ResolvedSql` property is the same thing minus the parameter declarations. Let's say you're starting with this line to execute a query called `Labels`. This is the simplest and most typical use, btw:
 
 ```csharp
