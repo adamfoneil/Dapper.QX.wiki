@@ -1,5 +1,5 @@
 # Access Resolved SQL
-There are four ways to get the SQL resolved from a query. The simplest is to set a breakpoint on any of the `Execute*` methods, then step over it in break mode. Look in the Output window, and you'll see the resolved SQL and its related parameters. (Note on `IN`-style array parameters: `int[]` parameters [supported](https://github.com/adamosoftware/Dapper.QX/blob/master/Testing/SqlResolution_DebugArray.cs#L9), but not other types.)
+There are four ways to get the SQL resolved from a query. The simplest is to set a breakpoint on any of the `Execute*` methods, then step over it in break mode. Look in the Output window, and you'll see the resolved SQL and its related parameters. (Note on `IN`-style array parameters: As of version 1.0.9 `int[]` parameters [supported](https://github.com/adamosoftware/Dapper.QX/blob/master/Testing/SqlResolution_DebugArray.cs#L9), but not other types.)
 
 ![img](https://adamosoftware.blob.core.windows.net/images/debug-sql.png)
 
