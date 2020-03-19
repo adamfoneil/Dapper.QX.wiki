@@ -10,7 +10,7 @@ Dapper.QX is a good fit for this problem because it gives us a way to run parame
 
 This is what the Razor Pages submit button handler looks like. The outermost block opens the database connection. The next block within contains the `transaction` using block. Note how a `try` block is directly within it. You should follow this pattern with transactions: the last statement in the `try` should `Commit` the transaction, and the `catch` block should `Rollback`. The empty `throw` is up to you. I have a generic error handler at the application level [AzureTableLogger](https://github.com/adamosoftware/AzureTableLogger), so using `throw` here will trigger it if something goes wrong here, and take advantage of my logging and error UI. (Error handling and logging is a separate discussion.)
 
-Next, we'll take a look at the query classes in use here: `CopyReports`, `GetCopiedReportIds`, `CopyConfig` and `CopyParams`:
+Next, we'll take a look at the query classes in use here: `CopyReports`, `GetCopiedReportIds`, `CopyConfig` and `CopyParams`. Note how the `txn` transaction argument is passed in all the `ExecuteAsync` calls. This is what ensures a clean rollback in the event of an error. That argument is optional of course and used only in relatively unusual situations like this:
 
 ```csharp
 public async Task<RedirectResult> OnPostCopyReportsAsync(int sourceConnectionId, int destConnectionId, int[] reportIds)
