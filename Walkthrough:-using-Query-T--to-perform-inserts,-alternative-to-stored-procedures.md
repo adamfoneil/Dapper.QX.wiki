@@ -57,7 +57,7 @@ public async Task<RedirectResult> OnPostCopyReportsAsync(int sourceConnectionId,
     return Redirect($"/Manage/Copy?SourceConnectionId={sourceConnectionId}&DestConnectionId={destConnectionId}");
 }
 ```
-For completeness' sake, here's what the relevant razor syntax looks like:
+Here's what the relevant razor syntax looks like:
 ```html
 <form method="post" asp-page-handler="CopyReports">
     <input type="hidden" name="SourceConnectionId" value="@Model.SourceConnectionId"/>
