@@ -66,8 +66,7 @@ For completeness' sake, here's what the relevant razor syntax looks like:
             </li>
         }
     </ul>
-    <button class="btn btn-link chk-invert-selection" data-target="chk-@Model.TargetDivId" type="button">Invert Selection</button>
-    
+    <button class="btn btn-link chk-invert-selection" data-target="chk-@Model.TargetDivId" type="button">Invert Selection</button>    
     <button class="btn btn-primary" type="submit">Copy Reports</button>
 </form>
 ```
