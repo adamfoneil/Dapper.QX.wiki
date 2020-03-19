@@ -6,7 +6,7 @@ A "report" in this context refers to the SQL behind it, the database connection 
 
 Dapper.QX is a good fit for this problem because it gives us a way to run parameter-driven SQL statements with concise, testable C# -- while imposing very little abstraction. If you can write the SQL, you can wrap it in a `Query<T>` class and call your class instead. Furthermore, we can leverage Dapper's existing support for transactions to make it easy to assure consistent state -- that is, no partial success over multi-step operations.
 
-Let's look at the actual UI components of this report copy feature -- the Post handler and Razor markup. Then we'll dive into the specific `Query<T>` classes.
+## Post handler and Razor markup
 
 This is what the Razor Pages submit button handler looks like. The outermost block opens the database connection. The next block within contains the `transaction` using block. Note how a `try` block is directly within it. You should follow this pattern with transactions: the last statement in the `try` should `Commit` the transaction, and the `catch` block should `Rollback`. The empty `throw` is up to you. I have a generic error handler at the application level [AzureTableLogger](https://github.com/adamosoftware/AzureTableLogger), so using `throw` here will trigger it if something goes wrong here, and take advantage of my logging and error UI. (Error handling and logging is a separate discussion.)
 
