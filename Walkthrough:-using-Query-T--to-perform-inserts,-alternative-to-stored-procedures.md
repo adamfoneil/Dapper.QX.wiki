@@ -2,7 +2,7 @@ The use I've documented most for `Query<T>` is for SELECT queries, but there's a
 
 ![img](https://adamosoftware.blob.core.windows.net:443/images/sqlchartify-copy-reports.png)
 
-This is what the Razor Pages submit button handler looks like:
+This is what the Razor Pages submit button handler looks like. The outermost block opens the database connection. The next block within contains the `transaction` using block. Note how a `try` block is directly within it. You should follow this pattern with transactions: the last statement in the `try` should `Commit` the transaction, and the `catch` block should `Rollback`. The empty `throw` is up to you. I have a generic error handler at the application level [AzureTableLogger](https://github.com/adamosoftware/AzureTableLogger), so using `throw` here will trigger it if something goes wrong here, and take advantage of my logging and error UI. (Error handling and logging is a separate discussion.)
 
 ```csharp
 public async Task<RedirectResult> OnPostCopyReportsAsync(int sourceConnectionId, int destConnectionId, int[] reportIds)
