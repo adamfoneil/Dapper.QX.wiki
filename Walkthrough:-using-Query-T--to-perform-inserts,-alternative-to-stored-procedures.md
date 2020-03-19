@@ -83,7 +83,7 @@ Here's what the relevant razor syntax looks like:
 Now let's look at the individual query classes.
 
 ### CopyReports
-This is the top-most query in the feature. Note I used `Query<int>` as the base class. Since this is an insert statement, I'm ignoring the return value, so I use `int` merely as a required placeholder. The query has mostly require parameters, but note the `ReportIds` array property passed through the **{andWhere}** token. I use an array property because you can copy multiple reports at once. Note that when you use `IN`-list criteria with Dapper, you omit the enclosing parentheses around the parameter name. I'm not completely sure why Dapper does this, but I think this is how they protect against SQL injection in this special case. SQL does not support arrays natively, so Dapper does a little magic to make them work. Note also how my test cases use negative numbers for `SourceConnectionId`, `DestConnectionId` and so on. This is because the unit test project actually executes the query to verify the SQL. I don't want the test to generate actual rows, so using Id values I'm certain don't exist will prevent actual insertions, while still asserting correct SQL.
+This is the top-most query in the feature. Note I used `Query<int>` as the base class. Since this is an multi-row insert statement, I'm ignoring the return value, so I use `int` merely as a required placeholder. The query has mostly required parameters, but note the `ReportIds` array property passed through the **{andWhere}** token. I use an array property because you can copy multiple reports at once. Note that when you use `IN`-list criteria with Dapper, you omit the enclosing parentheses around the parameter name. I'm not completely sure why Dapper does this, but I think this is how they protect against SQL injection in this special case. SQL does not support arrays natively, so Dapper does a little magic to make them work. Note also how my test cases use negative numbers for `SourceConnectionId`, `DestConnectionId` and so on. This is because the unit test project actually executes the query to verify the SQL. I don't want the test to generate actual rows, so using Id values I'm certain don't exist will prevent actual insertions, while still asserting correct SQL.
 
 ```csharp
 public class CopyReports : Query<int>, ITestableQuery
@@ -159,7 +159,51 @@ public class GetCopiedReportIds : Query<GetCopiedReportIdsResult>
 ```
 
 ### CopyConfig
+Remember that when copying a Report, I have to include its related parameters and configuration. These are the easiest queries to write, but they rely on having the report `SourceId` and `DestId` values given by `GetCopiedReportIds`. If you look back at the Post handler code above, you'll see that this and `CopyParams` are run inside of a `foreach` loop -- something I almost always caution against. That caution applies when you have an unknown number of iterations. In this case, a report has literally one or two configuration rows, and just a couple of parameters. The `foreach` is safe to use in this case. Again, note the use of `Query<int>` as the base class because this is an insert statement where I'm ignoring the return value.
 
 ```csharp
+public class CopyConfig : Query<int>
+{
+    public CopyConfig() : base(
+        @"INSERT INTO [dbo].[ReportConfig] (
+            [ReportId], [Type], [Json], [DateCreated], [CreatedBy]
+        ) SELECT
+            @destReportId, [Type], [Json], @localTime, @userName
+        FROM
+            [dbo].[ReportConfig] [cfg]
+        WHERE
+            [cfg].[ReportId]=@sourceReportId")
+    {
+    }
 
+    public int SourceReportId { get; set; }
+    public int DestReportId { get; set; }
+    public DateTime LocalTime { get; set; }
+    public string UserName { get; set; }
+}
+```
+
+### CopyParams
+This is very similar to `CopyConfig` but I include for completeness sake.
+
+```csharp
+public class CopyParams : Query<int>
+{
+    public CopyParams() : base(
+        @"INSERT INTO [dbo].[Parameter] (
+            [ReportId], [Name], [Value], [DateCreated], [CreatedBy]
+        ) SELECT
+            @destReportId, [Name], [Value], @localTime, @userName
+        FROM
+            [dbo].[Parameter]
+        WHERE
+            [ReportId]=@sourceReportId")
+    {
+    }
+
+    public int SourceReportId { get; set; }
+    public int DestReportId { get; set; }
+    public DateTime LocalTime { get; set; }
+    public string UserName { get; set; }
+}
 ```
