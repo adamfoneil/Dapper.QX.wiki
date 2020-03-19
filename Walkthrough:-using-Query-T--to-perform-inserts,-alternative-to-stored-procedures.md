@@ -78,3 +78,88 @@ Here's what the relevant razor syntax looks like:
     <button class="btn btn-primary" type="submit">Copy Reports</button>
 </form>
 ```
+
+## Query classes walktrhough
+Now let's look at the individual query classes.
+
+### CopyReports
+This is the top-most query in the feature. Note I used `Query<int>` as the base class. Since this is an insert statement, I'm ignoring the return value, so I use `int` merely as a required placeholder. The query has mostly require parameters, but note the `ReportIds` array property passed through the **{andWhere}** token. I use an array property because you can copy multiple reports at once. Note that when you use `IN`-list criteria with Dapper, you omit the enclosing parentheses around the parameter name. I'm not completely sure why Dapper does this, but I think this is how they protect against SQL injection in this special case. SQL does not support arrays natively, so Dapper does a little magic to make them work. Note also how my test cases use negative numbers for `SourceConnectionId`, `DestConnectionId` and so on. This is because the unit test project actually executes the query to verify the SQL. I don't want the test to generate actual rows, so using Id values I'm certain don't exist will prevent actual insertions, while still asserting correct SQL.
+
+```csharp
+public class CopyReports : Query<int>, ITestableQuery
+{
+    public CopyReports() : base(
+        @"INSERT INTO [dbo].[Report] (
+            [WorkspaceId], [Type], [Name], [ConnectionId], [IsEnabled], [Sql], [DateCreated], [CreatedBy]
+        ) SELECT
+            [WorkspaceId], [Type], [Name], @destConnectionId, [IsEnabled], [Sql], @localTime, @userName
+        FROM
+            [dbo].[Report] [rpt]
+        WHERE
+            [WorkspaceId]=@workspaceId AND
+            [ConnectionId]=@sourceConnectionId {andWhere}")
+    {
+    }
+
+    public int WorkspaceId { get; set; }
+    public int SourceConnectionId { get; set; }
+    public int DestConnectionId { get; set; }
+    public DateTime LocalTime { get; set; }
+    public string UserName { get; set; }
+
+    [Where("[rpt].[Id] IN @reportIds")]
+    public int[] ReportIds { get; set; }
+
+    public IEnumerable<ITestableQuery> GetTestCases()
+    {
+        yield return new CopyReports() 
+        { 
+            SourceConnectionId = -1, DestConnectionId = -1, WorkspaceId = -1, ReportIds = new int[] { 1, 2, 3 },
+            UserName = "adamo",
+            LocalTime = DateTime.Now
+        };
+    }
+
+    public IEnumerable<dynamic> TestExecute(IDbConnection connection)
+    {
+        return TestExecuteHelper(connection);
+    }
+}
+```
+
+### GetCopiedReportIds
+The `CopyReports` query generates new Report rows, but what are actual new `Id` values? I need these when copying config and parameter info on subsequent queries. Although you can use something like `SCOPE_IDENTITY()` or the `OUTPUT` clause to get the Id value from a single row insert, there's no built-in way in SQL Server to get all the Id values from a multi-row insert. My workaround for this to define a second query that gets the new `Id` values with a join. By querying for the original report Ids and self-joining to the Report table by `Name` and `Type`, I can get the mappings of old to new `Id` values -- as `SourceId` and `DestId` respectively. You will need something like this in a similar situation. I've actually done a lot of work on this problem at scale in my [SqlMigrator](https://github.com/adamosoftware/SqlServerUtil/wiki/Using-SqlMigrator) thingy, and I briefly considered using that here. But that would've been overkill and complicated. You'll note there's no `ITestableQuery` implementation here, because I am actually a terrible human being.
+
+```csharp
+public class GetCopiedReportIdsResult
+{
+    public int SourceId { get; set; }
+    public int DestId { get; set; }
+}
+
+public class GetCopiedReportIds : Query<GetCopiedReportIdsResult>
+{
+    public GetCopiedReportIds() : base(
+        @"SELECT 
+            [src].[Id] AS [SourceId], [dst].[Id] AS [DestId]
+        FROM 
+            [dbo].[Report] [dst]
+            INNER JOIN [dbo].[Report] [src] ON [dst].[Type]=[src].[Type] AND [dst].[Name]=[src].[Name]
+        WHERE
+            [dst].[ConnectionId]=@destConnectionId AND 
+            [src].[ConnectionId]=@sourceConnectionId AND
+            [src].[Id] IN @reportIds")
+    {
+    }
+
+    public int SourceConnectionId { get; set; }
+    public int DestConnectionId { get; set; }
+    public int[] ReportIds { get; set; }
+}
+```
+
+### CopyConfig
+
+```csharp
+
+```
