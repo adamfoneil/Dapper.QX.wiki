@@ -40,7 +40,7 @@ Labels = await new Labels() { OrgId = OrgId, IsActive = isActive }.ExecuteAsync(
 ```
 In a real app, I suggest having a `List<QueryTrace>` instance property on your controller or page to log all queries together. Then, decide whether to present in your UI based on a developer account flag, for example.
 
-If a Dapper method throws an exception, it's [wrapped and thrown](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L102) as a [QueryException](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Exceptions/QueryException.cs), which is mostly the same info as a `QueryTrace` minus the elapsed time.
+If a Dapper method throws an exception, it's [wrapped and thrown](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L103) as a [QueryException](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Exceptions/QueryException.cs), which is mostly the same info as a `QueryTrace` minus the elapsed time.
 
 ## OnQueryExecuted(Async)
 If you want to implement a global logging approach to all your queries in an application, subclass `Query<T>` and override [OnQueryExecuted](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L142) and/or [OnQueryExecutedAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_virtuals.cs#L11). Then use your subclass for all queries in place of `Query<T>`.
