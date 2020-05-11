@@ -9,20 +9,31 @@ Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.Q
 - [Phrase](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Phrase.cs) is used to generate full text queries against a set of columns.
 - [Where](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Where.cs) injects the specified criteria into a query when the corresponding property is set. Use with nullable properties only.
 
-# Query\<TResult\> members
-[string ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L24)`()`
+# Dapper.QX.Query [Query_base.cs](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs)
+## Properties
+- string [Sql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L22)
+- string [ResolvedSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L23)
+- string [DebugSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L24)
+- DynamicParameters [Parameters](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L25)
+## Methods
+- string [ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L27)
+ ()
+- string [ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L32)
+ (DynamicParameters queryParams, [ Action<DynamicParameters> setParams ])
+- Task\<IEnumerable\<TResult\>\> [ExecuteAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L41)
+ (IDbConnection connection, [ IDbTransaction transaction ], [ int? commandTimeout ], [ CommandType? commandType ], [ List<QueryTrace> traces ], [ Action<DynamicParameters> setParams ])
+- Task\<TResult\> [ExecuteSingleAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L55)
+ (IDbConnection connection, [ IDbTransaction transaction ], [ int? commandTimeout ], [ CommandType? commandType ], [ List<QueryTrace> traces ], [ Action<DynamicParameters> setParams ])
+- Task\<TResult\> [ExecuteSingleOrDefaultAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L69)
+ (IDbConnection connection, [ IDbTransaction transaction ], [ int? commandTimeout ], [ CommandType? commandType ], [ List<QueryTrace> traces ], [ Action<DynamicParameters> setParams ])
+- IEnumerable\<dynamic\> [TestExecuteHelper](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L150)
+ (IDbConnection connection)
 
-[string ResolveSql](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L32)`(out DynamicParameters queryParams)`
-
-[Task\<IEnumerable\<TResult\>\> ExecuteAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L39)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, List<QueryTrace> traces = null)`
-
-[Task\<TResult\> ExecuteSingleAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L53)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, List<QueryTrace> traces = null)`
-
-[Task\<TResult\> ExecuteSingleOrDefaultAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L67)`(IDbConnection connection, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, List<QueryTrace> traces = null)`
-
-[IEnumerable\<dynamic\> TestExecuteHelper](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L116)`(IDbConnection connection)`
-
-## Protected
-[void OnQueryExecuted](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L109)`(QueryTrace queryTrace)` see also [QueryTrace](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Models/QueryTrace.cs)
-
-[Task OnQueryExecutedAsync](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_virtuals.cs#L11)`(QueryTrace queryTrace)`
+# Dapper.QX.Query [Query_sync.cs](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_sync.cs)
+## Methods
+- IEnumerable\<TResult\> [Execute](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_sync.cs#L13)
+ (IDbConnection connection, [ IDbTransaction transaction ], [ int? commandTimeout ], [ CommandType? commandType ], [ List<QueryTrace> traces ], [ Action<DynamicParameters> setParams ])
+- [TResult](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L15) [ExecuteSingle](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_sync.cs#L27)
+ (IDbConnection connection, [ IDbTransaction transaction ], [ int? commandTimeout ], [ CommandType? commandType ], [ List<QueryTrace> traces ], [ Action<DynamicParameters> setParams ])
+- [TResult](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_base.cs#L15) [ExecuteSingleOrDefault](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Query_sync.cs#L41)
+ (IDbConnection connection, [ IDbTransaction transaction ], [ int? commandTimeout ], [ CommandType? commandType ], [ List<QueryTrace> traces ], [ Action<DynamicParameters> setParams ])
