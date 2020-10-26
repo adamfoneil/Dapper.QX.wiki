@@ -3,8 +3,8 @@ Dapper.QX defines several [attributes](https://github.com/adamosoftware/Dapper.Q
 
 - [Case](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Case.cs) acts like a switch statement for including one of several criteria options in a query.
 - [Join](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Join.cs) lets you include optional join clauses in a query. Requires a **{join}** token in the query to indicate where optional joins are inserted.
-- [Offset](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Offset.cs) makes your query results pageable. Requires an **{offset}** token, and your query must have an `ORDER BY` clause.
-- [OrderBy](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/OrderBy.cs) enables strong-typed order by clauses. Requires an **{orderBy}** token.
+- [Offset](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Offset.cs) makes your query results pageable. Requires an **{offset}** token, and your query must have an `ORDER BY` clause. See [Paginated Queries](https://github.com/adamfoneil/Dapper.QX/wiki/Paginated-Queries)
+- [OrderBy](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/OrderBy.cs) enables strong-typed order by clauses. Requires an **{orderBy}** token. See [Dynamic Sorting](https://github.com/adamfoneil/Dapper.QX/wiki/Dynamic-Sorting)
 - [Parameter](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Parameter.cs) is used to set a parameter without injecting any corresponding SQL. Used in some less common cases.
 - [Phrase](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Phrase.cs) is used to generate full text queries against a set of columns.
 - [Where](https://github.com/adamosoftware/Dapper.QX/blob/master/Dapper.QX/Attributes/Where.cs) injects the specified criteria into a query when the corresponding property is set. Use with nullable properties only.
