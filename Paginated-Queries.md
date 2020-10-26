@@ -24,7 +24,7 @@ This will resolve this SQL:
 SELECT * FROM [dbo].[HugeTable] ORDER BY [SomeColumn] OFFSET 0 ROWS FETCH NEXT 30 ROWS ONLY
 ```
 
-As with any Dapper.QX query, you can open a connection explicitly and execute a query like this, passing the connection as an argument to the `ExecuteAsync` method. This is preferable if you have multiple queries to run against the same connection.
+As with any Dapper.QX query, you can open a connection explicitly and execute a query like this, passing the connection as an argument to the `ExecuteAsync` method. This is preferable if you have multiple queries to run against the same connection. Remember also you can combine this paging technique with all other query [property features](https://github.com/adamfoneil/Dapper.QX/wiki/Using-query-properties) to give you a flexible, type-safe, performant query approach.
 
 ```csharp
 using (var cn = GetConnection())
