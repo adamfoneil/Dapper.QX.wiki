@@ -58,4 +58,13 @@ using (var cn = GetConnection())
     var totalPages = await query.GetPageCountAsync(cn);
 }
 ```
-The `GetPageCountAsync` method has a `newPageSize` argument so you can override the default 30-row page size with your own desired page size.
+The `GetPageCountAsync` method has a `newPageSize` argument so you can override the default 30-row page size with your own desired page size, like this:
+
+```csharp
+using (var cn = GetConnection())
+{
+    var query = new MyQuery() { Page = 3 };
+    var results = await query.ExecuteAsync(cn);
+    var totalPages = await query.GetPageCountAsync(cn, newPageSize: 50);
+}
+```
