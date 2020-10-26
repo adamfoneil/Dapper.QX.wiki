@@ -18,6 +18,12 @@ Execute the query like this. This assumes a fictional `GetConnection` method tha
 var results = await new MyQuery() { Page = 0 }.ExecuteAsync(GetConnection);
 ```
 
+This will resolve this SQL:
+
+```sql
+SELECT * FROM [dbo].[HugeTable] ORDER BY [SomeColumn] OFFSET 0 ROWS FETCH NEXT 30 ROWS ONLY
+```
+
 As with any Dapper.QX query, you can open a connection explicitly and execute a query like this, passing the connection as an argument to the `ExecuteAsync` method. This is preferable if you have multiple queries to run against the same connection.
 
 ```csharp
