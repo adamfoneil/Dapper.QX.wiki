@@ -1,0 +1,1 @@
+Inline SQL used thoughtlessly can introduce a lot of quality risk to an application. You can mitigate this to a large degree by using [TestableQuery<T>]()
