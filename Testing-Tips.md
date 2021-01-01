@@ -12,7 +12,7 @@ protected override IEnumerable<ITestableQuery> GetTestCasesInner()
 	yield return new OpenWorkItems(1) { Page = 4 };
 }
 ```
-The parameter values you supply don't matter unless your query performs an INSERT, UPDATE, or DELETE. I typically use negative numbers as test parameter values in this case because negative values normally aren't used as Id values. This enables me to test a statement that modifies data without actually modifying any data.
+The parameter values you supply don't matter unless your query performs an INSERT, UPDATE, or DELETE, such as [this example](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Models/Queries/RebuildWorkItemLabels.cs). I typically use negative numbers as test parameter values in this case because negative values normally aren't used as Id values. This enables me to test a statement that modifies data without actually modifying any data.
 
 2. Add a test project to your solution if you don't have one already. Add a class dedicated to query tests, like [this one](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Testing/QueryTests.cs) for example.
 
