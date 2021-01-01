@@ -27,7 +27,12 @@ If your database requires a specific connection string accessed through configur
 [TestMethod]
 public void MyLabelsQuery() => QueryHelper.Test<MyLabels>(GetConnection);
 ```
-You may have unusual cases where a query has constructor arguments. In this case, you can write the test a little differently as in this [this example](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Testing/QueryTests.cs#L59) where you use a factory method to create query instance that is tested.
+You may have unusual cases where a query has constructor arguments. In this case, you can write the test a little differently as in this [this example](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Testing/QueryTests.cs#L59) where you use a factory method to create query instance that is tested. This is slightly more verbose, but the reason for it, again, is to let you pass any required constructor arguments.
+
+```csharp
+[TestMethod]
+public void OpenWorkItemLabelCountsQuery() => QueryHelper.Test(() => new OpenWorkItemLabelCounts(-1), GetConnection);
+```
 
 ## Test Explorer example
 Here's what a query failure looks like in Test Explorer. In this case, I've deliberately added a typo within the SQL of a query:
