@@ -29,6 +29,13 @@ using (var cn = GetConnection())
     }.ExecuteAsync(cn);
 }
 ```
+This same query can be executed like this also. Note how the `GetConnection` method is passed as an argument without parentheses. This causes the connection to be opened and closed within the scope of the query execution:
+```csharp
+var results = await new EmployeesQuery() 
+{
+    MinHireDate = new DateTime(2019, 1, 1) 
+}.ExecuteAsync(GetConnection);
+```
 
 Key points:
 - Use a `Query<TResult>` class to define your queries, passing the SQL to the `base` constructor.
