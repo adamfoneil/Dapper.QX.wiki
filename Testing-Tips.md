@@ -22,7 +22,7 @@ private SqlConnection GetConnection() => LocalDb.GetConnection("MyDatabase");
 ```
 If your database requires a specific connection string accessed through configuration, then you have more options and decisions to make about how to inject configuration into your test project. I like to use some version of [this approach](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Testing/QueryTests.cs#L18) using `ConfigurationBuilder`.
 
-4. For each `TestableQuery<T>` in your project, add a test method like this. This uses the [QueryHelper.Test](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/QueryHelper_ext.cs#L16) method to iterate over the various cases you created within your query class via the `GetTestCasesInner` method. If any of the cases fail within the query, then the test will fail.
+4. For each `TestableQuery<T>` in your project, add a test method like this. This uses the [QueryHelper.Test](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/QueryHelper_ext.cs#L16) method to iterate over the various cases you created within your query class via the `GetTestCasesInner` method. If any of the cases fail within the query, then the test will fail. This example tests the [MyLabels](https://github.com/adamfoneil/BlazorServerDemo/blob/master/BlazorServerDemo/Queries/MyLabels.cs) query.
 ```csharp
 [TestMethod]
 public void MyLabelsQuery() => QueryHelper.Test<MyLabels>(GetConnection);
