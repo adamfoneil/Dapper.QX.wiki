@@ -49,7 +49,7 @@ public class MyQuery : PageableQuery<MyResultType>
     public MyQuery() : base("SELECT * FROM [dbo].[MyHugeTable] ORDER BY [SomeColumn] {offset}")
 }
 ```
-Get the total page count with the [GetPageCountAsync](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/PageableQuery.cs#L22) method like this:
+Get the total page count with the [GetPageCountAsync](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/PageableQuery.cs#L23) method like this:
 
 ```csharp
 using (var cn = GetConnection())
@@ -69,3 +69,4 @@ using (var cn = GetConnection())
     var totalPages = await query.GetPageCountAsync(cn, newPageSize: 50);
 }
 ```
+You can also get the total pages and row count of a query with [GetMetricsAsync](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/PageableQuery.cs#L45), which returns a [ResultMetrics](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/PageableQuery.cs#L59) object.
