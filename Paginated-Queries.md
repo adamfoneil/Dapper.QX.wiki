@@ -40,6 +40,7 @@ As an attribute, `[Offset]` requires a constant expression for the page size. So
 var results = await new MyQuery() { Page = 5 }.ExecuteAsync(GetConnection, newPageSize: 50);
 ```
 
+## Using PageableQuery\<T\>
 If you need the total number of pages in a paginated query, use `PageableQuery<T>` instead of `Query<T>`, like this. In this case, you omit the `Page` property because it's already part of the base class (with a default page size of 30).
 
 ```csharp
