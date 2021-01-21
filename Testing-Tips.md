@@ -14,6 +14,12 @@ protected override IEnumerable<ITestableQuery> GetTestCasesInner()
 ```
 The parameter values you supply don't matter unless your query performs an INSERT, UPDATE, or DELETE, such as [this example](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Models/Queries/RebuildWorkItemLabels.cs). I typically use negative numbers as test parameter values in this case because negative values normally aren't used as Id values. This enables me to test a statement that modifies data without actually modifying any data.
 
+Note, you can also use [ITestableQuery](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/Interfaces/ITestableQuery.cs) instead of `TestableQuery`. This is necessary, say, if you're using [PageableQuery](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/PageableQuery.cs) as your base class. `ITestableQuery` works exactly the same as `TestableQuery` but you must provide your own implementation of [TestExecute](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/Interfaces/ITestableQuery.cs#L12). I always do the same thing:
+
+```csharp
+public IEnumerable<dynamic> TestExecute(IDbConnection connection) => TestExecuteHelper(connection);
+```
+
 2. Add a test project to your solution if you don't have one already. Add a class dedicated to query tests, like [this one](https://github.com/adamfoneil/BlazorServerDemo/blob/master/Testing/QueryTests.cs) for example.
 
 3. Add a method that returns an `IDbConnection` -- in my scenarios it's always a `SqlConnection`. This is so the test methods you're about to write have a way of connecting to a real database. If your database is installed at **(localdb)\mssqllocaldb**, then I recommend my [SqlServer.LocalDb.Testing](https://www.nuget.org/packages/SqlServer.LocalDb.Testing/) library because you could then use a very simple method that would look like this:
