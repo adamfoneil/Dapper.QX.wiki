@@ -65,6 +65,8 @@ var results = await new MyQuery()
    MinBalance = 1500
 }.ExecuteAsync(cn);
 ```
+
+## Multi-tenant concerns
 A `Query` class may have a mix of required and optional parameters. Let's take our customer query example and imagine that it's part of a multi-tenant solution that always requires a tenant Id when querying. Such a query might look like this:
 ```csharp
 public class MultiTenantQuery : Query<CustomerResult>
