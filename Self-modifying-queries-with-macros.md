@@ -23,4 +23,7 @@ public class WhateverQuery() : Query<WhateverType>
 }
 ```
 
-This is a silly example that you wouldn't need a macro for in practice. This merely demonstrates the syntax. A more realistic case is when your dynamic SQL is itself the result of another query.
+This is a silly example that you wouldn't need a macro for in practice. But let's review what's happening:
+
+- We have a regular query object with some base SQL. That SQL has a macro **<<huzzah>>**. If you did nothing else, the macro would be removed automatically at run time.
+- To replace this placeholder with real SQL at runtime, we must override the `ResolveMacrosAsync` method. That method returns two things: a dictionary of strings mapping macros to SQL along with the values of any parameters included in that SQL using Dapper's built-in `DynamicParameters` object. This lets you have any number of macros within a single query. Your overridden method can provide any or all of the macros in your query. Any you don't return in your dictionary are removed from the query.
