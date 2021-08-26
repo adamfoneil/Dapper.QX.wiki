@@ -6,7 +6,8 @@ public class WhateverQuery() : Query<WhateverType>
     public WhateverQuery() : base(
         @"SELECT *
         FROM [MagnificentTable]
-        WHERE [Something]=@something <<huzzah>>")
+        WHERE [Something]=@something <<huzzah>>
+        ORDER BY [Yadda]")
 
     protected override async Task<(Dictionary<string, string> inserts, DynamicParameters parameters)> ResolveMacrosAsync(
         IDbConnection connection, IEnumerable<string> macros)
@@ -21,6 +22,15 @@ public class WhateverQuery() : Query<WhateverType>
         return await Task.FromResult((insert, dp));
     }
 }
+```
+
+This will resolve at runtime as:
+
+```sql
+SELECT *
+FROM [MagnificentTable]
+WHERE [Something]=@something AND [Field1] LIKE CONCAT('%', @field1, '%')
+ORDER BY [Yadda]
 ```
 
 This is a silly example that you wouldn't need a macro for in practice. But let's review what's happening:
