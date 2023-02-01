@@ -79,7 +79,7 @@ Here's what the relevant razor syntax looks like:
 </form>
 ```
 
-## Query classes walktrhough
+## Query classes walkthrough
 Now let's look at the individual query classes.
 
 ### CopyReports
