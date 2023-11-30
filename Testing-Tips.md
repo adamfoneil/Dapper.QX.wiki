@@ -30,7 +30,7 @@ internal static IConfiguration Config => new ConfigurationBuilder()
     .Build();
 ```
 
-4. For each `TestableQuery<T>` in your project, add a test method like this. This uses the [QueryHelper.Test](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/QueryHelper_ext.cs#L16) method to iterate over the various cases you created within your query class via the `GetTestCasesInner` method. If any of the cases fail within the query, then the test will fail. This example tests the [MyLabels](https://github.com/adamfoneil/BlazorAO/blob/master/BlazorAO.App/Queries/MyWorkTypes.cs) query.
+4. For each `TestableQuery<T>` in your project, add a test method like this. This uses the [QueryHelper.Test](https://github.com/adamfoneil/Dapper.QX/blob/master/Dapper.QX/QueryHelper_ext.cs#L16) method to iterate over the various cases you created within your query class via the `GetTestCasesInner` method. If any of the cases fail within the query, then the test will fail. This example tests the [MyWorkTypes](https://github.com/adamfoneil/BlazorAO/blob/master/BlazorAO.App/Queries/MyWorkTypes.cs) query.
 
 ```csharp
 [TestMethod]
