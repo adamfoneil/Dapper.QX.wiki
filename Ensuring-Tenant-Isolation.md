@@ -96,6 +96,7 @@ If you use your `DataService` consistently and apply your `ITenantIsolated` inte
 6. Ensure that your `DataService` identifies the current user.
 <details>
     <summary>Blazor Example</summary>
+
 In a .NET8 project, this would go in `MainLayout.razor`. I've omitted the markup for clarity and included just the `@code` section.
 
 ```csharp
