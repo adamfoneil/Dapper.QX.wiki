@@ -1,4 +1,4 @@
-In multi-tenant applications, a major concern is ensuring that queries are isolated to the correct customer or tenant -- with minimal and fail-safe effort. This feature is not built into Dapper.QX. Since there are so many ways to do it, and my approach is not complicated, I thought it better to offer a suggested approach rather than trying to make it a supported feature. In a nutshell you:
+In multi-tenant applications, a major concern is ensuring that queries are isolated to the correct customer or tenant -- with minimal and fail-safe effort. This feature is not built into Dapper.QX. Since there are so many ways to do it, and because I do make a few assumptions, I thought it better to offer a suggested approach rather than trying to make it a supported feature. In a nutshell you:
 
 1. Have an interface that you apply to your own `TestableQuery` instances, such as `ITenantIsolated`. This defines a query parameter that a tenant-isolated query in your application should have:
 <details>
@@ -21,7 +21,7 @@ In this example I have a `CustomerId` property, but it could be any such propert
 ```csharp
 public class MySampleQuery : TestableQuery<MySampleResult>, ITenantIsolatedQuery
 {
-    MySampleQuery() : base("SELECT * FROM [dbo].[Something] WHERE [CustomerId] = @customerId ORDER BY [Whatever]")
+    public MySampleQuery() : base("SELECT * FROM [dbo].[Something] WHERE [CustomerId] = @customerId ORDER BY [Whatever]")
 
     public int CustomerId { get; set; }
 
@@ -32,5 +32,23 @@ public class MySampleQuery : TestableQuery<MySampleResult>, ITenantIsolatedQuery
 }
 ```
 
-By using `ITenantIsolatedQuery`, we're forced to have a `CustomerId` property/parameter. You're not forced to apply it in the SQL, so you have to take some care there.
+By using `ITenantIsolatedQuery`, we're forced to have a `CustomerId` property/parameter. You're not forced to apply it in the SQL, so you have to take some care there. The parameter should be required in the SQL and **not** part of a `{where}` or `{andWhere}` token. Notice how there's no `[Where]` or `[Case]` attribute on the `CustomerId` property. See [Using query properties](https://github.com/adamfoneil/Dapper.QX/wiki/Using-query-properties).
+</details>
+
+4. Invoke your queries through a service in your application rather than on their own.
+<details>
+   <summary>Example</summary>
+
+Instead of doing this throughout your code:
+```csharp
+var results = await new MySanmpleQuery() { CustomerId = customerId }.ExecuteAsync(cn);
+```
+
+Do this:
+```csharp
+@inject DataService Data
+
+var results = await Data.QueryAsync(new MySampleQuery());
+```
+Note that we don't set the `CustomerId` property explicitly. This is the key to making your tenant-isolated queries fail-safe. You should not have to remember to set the `CustomerId` -- it should happen within your data service.
 </details>
