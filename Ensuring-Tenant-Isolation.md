@@ -125,7 +125,7 @@ In a .NET8 project, this would go in `MainLayout.razor`. I've omitted the markup
 <details>
     <summary>Razor Page Example</summary>
 
-Note, I didn't test this explicitly, but I think you will follow the logic, assuming .NET8.
+Note, I didn't test this explicitly, but I think you will follow the logic, assuming .NET8, where I'm using primary constructors.
 ```csharp
 public class SamplePageModel(DataService dataServivce) : PageModel
 {
@@ -135,7 +135,7 @@ public class SamplePageModel(DataService dataServivce) : PageModel
     {
         if (HttpContext.User.Identity?.IsAuthenticated ?? false)
         {
-            await Database.LoadUserAsync(HttpContext.User.Identity.Name!);
+            await Data.LoadUserAsync(HttpContext.User.Identity.Name!);
         }
     }
 }
