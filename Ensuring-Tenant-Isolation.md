@@ -1,4 +1,4 @@
-In multi-tenant applications, a major concern is ensuring that queries are isolated to the correct customer or tenant -- with minimal and fail-safe effort. This feature is not built into Dapper.QX. Since there are so many ways to do it, and because I do make a few assumptions, I thought it better to offer a suggested approach rather than trying to make it a supported feature. In a nutshell you:
+In multi-tenant applications, a major concern is ensuring that queries are isolated to the correct customer or tenant -- with minimal and fail-safe effort. This feature is not built into Dapper.QX. Since there are so many ways to do it, and because I do make a few assumptions in my approach below. I thought it better to offer a suggested approach rather than trying to make it a supported feature. In a nutshell you:
 
 1. Have an interface that you apply to your own `TestableQuery` instances, such as `ITenantIsolated`. This defines a query parameter that a tenant-isolated query in your application should have:
 <details>
