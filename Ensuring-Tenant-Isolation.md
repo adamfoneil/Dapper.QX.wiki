@@ -53,7 +53,7 @@ var results = await Data.QueryAsync(new MySampleQuery());
 Note that we don't set the `CustomerId` property explicitly. This is the key to making your tenant-isolated queries fail-safe. You should not have to remember to set the `CustomerId` -- it should happen within your data service. Note of course there are different ways "inject" services. The example above is based on a fictional Blazor example.
 </details>
 
-5. Have a data service class that executes your queries. This is where your tenant-aware query properties are set.
+5. Have a data service class that executes your queries. This is where your tenant-aware query properties are set. I'm assuming that you're using ASP.NET `IdentityUser` along with its typical `ApplicationUser` class created in the normal ASP.NET template. I'm assuming also that your `ApplicationUser` class has a `CustomerId` property that you added via EF migration to the `dbo.AspNetUsers` table.
 <details>
     <summary>Example</summary>
 
@@ -71,6 +71,9 @@ public class DataService
 
     public async Task SetCurrentUserAsync(string userName)
     {
+        CurrentUser = await cn.QuerySingleOrDefaultAsync<ApplicationUser>(
+            @"SELECT * FROM dbo.AspNetUsers WHERE [UserName]=@userName", 
+            new { userName });
     }
 
     public async Task<IEnumerable<TResult>> QueryAsync<TResult>(Query<TResult> query)
@@ -84,6 +87,36 @@ public class DataService
     }
 
     public IDbConnection GetConnection() => new SqlConnection(_connectionString); 
+}
+```
+
+If you use your `DataService` consistently and apply your `ITenantIsolated` interface consistently throughout your application, you won't have to remember to set the `CustomerId`. The only thing left to do is make sure `LoadCurrentUserAsync` is called in your application.
+</details>
+
+6. Ensure that your `DataService` identifies the current user.
+<details>
+    <summary>Blazor Example</summary>
+In a .NET8 project, this would go in `MainLayout.razor`. I've omitted the markup for clarity and included just the `@code` section.
+
+```csharp
+﻿@inherits LayoutComponentBase
+@inject DataService Data
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (AuthenticationState is not null)
+        {
+            var authState = await AuthenticationState;
+            if (authState.User.Identity?.IsAuthenticated ?? false)
+            {
+                await Data.LoadUserAsync(authState.User.Identity.Name);
+            }			
+        }
+     }
 }
 ```
 </details>
