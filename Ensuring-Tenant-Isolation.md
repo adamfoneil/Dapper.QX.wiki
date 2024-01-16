@@ -121,3 +121,23 @@ In a .NET8 project, this would go in `MainLayout.razor`. I've omitted the markup
 }
 ```
 </details>
+
+<details>
+    <summary>Razor Page Example</summary>
+
+Note, I didn't test this explicitly, but I think you will follow the logic, assuming .NET8.
+```csharp
+public class SamplePageModel(DataService dataServivce) : PageModel
+{
+    private readonly DataService Data = dataService;
+
+    public async Task OnGetAsync()
+    {
+        if (HttpContext.User.Identity?.IsAuthenticated ?? false)
+        {
+            await Database.LoadUserAsync(HttpContext.User.Identity.Name!);
+        }
+    }
+}
+```
+</details>
