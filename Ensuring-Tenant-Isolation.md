@@ -50,5 +50,40 @@ Do this:
 
 var results = await Data.QueryAsync(new MySampleQuery());
 ```
-Note that we don't set the `CustomerId` property explicitly. This is the key to making your tenant-isolated queries fail-safe. You should not have to remember to set the `CustomerId` -- it should happen within your data service.
+Note that we don't set the `CustomerId` property explicitly. This is the key to making your tenant-isolated queries fail-safe. You should not have to remember to set the `CustomerId` -- it should happen within your data service. Note of course there are different ways "inject" services. The example above is based on a fictional Blazor example.
+</details>
+
+5. Have a data service class that executes your queries. This is where your tenant-aware query properties are set.
+<details>
+    <summary>Example</summary>
+
+```csharp
+public class DataService
+{
+    private readonly string _connectionString;
+
+    public DataService(string connectionString)
+    {
+        _connectionString = connectionString;
+    }
+
+    public ApplicationUser CurrentUser { get; private set; }
+
+    public async Task SetCurrentUserAsync(string userName)
+    {
+    }
+
+    public async Task<IEnumerable<TResult>> QueryAsync<TResult>(Query<TResult> query)
+    {
+        if (query is ITenantIsolatedQuery tenantIsolated)
+        {
+            tenantIsolated.CustomerId = CurrentUser.CustomerId;
+        }
+
+        return await query.ExecuteAsync(GetConnection);
+    }
+
+    public IDbConnection GetConnection() => new SqlConnection(_connectionString); 
+}
+```
 </details>
