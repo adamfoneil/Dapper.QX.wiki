@@ -10,3 +10,6 @@ Productivity in query applications means having a good way to handle dynamic pre
 - Write code that conveys intent in a way that a screenful of SQL does not. `Query` classes have a single responsibility, and can be executed in a concise way.
 
 See the [In a Nutshell](https://github.com/adamosoftware/Dapper.QX/wiki/In-a-Nutshell) topic to see Dapper.QX in use.
+
+## Update Q3 2024
+I've made a lot of peace with EF Core LINQ to Entities since writing this wiki above. For many complex queries I still like what you can do with Dapper and inline SQL, however. I still use Dapper.QX in production apps.
